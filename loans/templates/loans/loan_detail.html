@@ -1,0 +1,22 @@
+{% extends "loans/base.html" %}
+
+{% block title %}{{ loan.book_code }} · LibTrack{% endblock %}
+
+{% block content %}
+<div class="card p-4 bg-white">
+    <h2 class="mb-3">Кітап берілімі №{{ loan.pk }} — {{ loan.book_code }}</h2>
+    <table class="table table-bordered">
+        <tr><th style="width: 240px;">Кітап коды</th><td>{{ loan.book_code }}</td></tr>
+        <tr><th>Оқырман коды</th><td>{{ loan.reader_code }}</td></tr>
+        <tr><th>Жанры</th><td>{{ loan.get_genre_display }}</td></tr>
+        <tr><th>Мәртебесі</th><td>{{ loan.get_status_display }}</td></tr>
+        <tr><th>Берілген уақыты</th><td>{{ loan.issued_at|date:"Y-m-d H:i" }}</td></tr>
+        <tr><th>Берілген күн саны</th><td>{{ loan.days }} күн</td></tr>
+        <tr><th>Айыппұл мөлшері</th><td>{{ loan.fine }} ₸</td></tr>
+        <tr><th>Әкімші тексерді ме?</th><td>{% if loan.is_reviewed %}Иә (Тексерілген){% else %}Жоқ{% endif %}</td></tr>
+    </table>
+    <div class="mt-3">
+        <a href="{% url 'loan_list' %}" class="btn btn-secondary">Тізімге оралу</a>
+    </div>
+</div>
+{% endblock %}

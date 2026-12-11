@@ -1,0 +1,88 @@
+{% extends "loans/base.html" %}
+{% load static %}
+
+{% block title %}Басты бет · LibTrack{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Кітапхана Басқару Панелі (Dashboard)</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary p-3">
+            <h6 class="card-title mb-1">Жалпы берілімдер</h6>
+            <h2 class="fw-bold mb-0">{{ total_loans }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger p-3">
+            <h6 class="card-title mb-1">Мерзімі өткендер</h6>
+            <h2 class="fw-bold mb-0">{{ overdue_loans }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning p-3">
+            <h6 class="card-title mb-1">Жалпы айыппұл</h6>
+            <h2 class="fw-bold mb-0">{{ total_fine }} ₸</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success p-3">
+            <h6 class="card-title mb-1">Бірегей оқырмандар</h6>
+            <h2 class="fw-bold mb-0">{{ unique_readers }}</h2>
+        </div>
+    </div>
+</div>
+
+{% if charts %}
+<div class="row g-4 mb-4">
+    {% for key, path in charts.items %}
+    <div class="col-md-6">
+        <div class="card p-3 bg-white">
+            <img class="img-fluid" src="{% static path %}?v={{ stamp }}" alt="{{ key }}">
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card p-3 mb-4 bg-white">
+    <h4 class="mb-3">Кешіккен оқырмандар (ТОП-5 айыппұл бойынша)</h4>
+    <div class="table-responsive">
+        {{ overdue_table|safe }}
+    </div>
+</div>
+
+<div class="card p-3 bg-white">
+    <h4 class="mb-3">Соңғы кітап берілімдері</h4>
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Кітап коды</th>
+                <th>Оқырман коды</th>
+                <th>Жанры</th>
+                <th>Күн саны</th>
+                <th>Айыппұл (₸)</th>
+                <th>Мәртебесі</th>
+                <th>Тексерілді</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in latest %}
+            <tr>
+                <td><a href="{% url 'loan_detail' loan.pk %}">{{ loan.book_code }}</a></td>
+                <td>{{ loan.reader_code }}</td>
+                <td>{{ loan.get_genre_display }}</td>
+                <td>{{ loan.days }}</td>
+                <td>{{ loan.fine }}</td>
+                <td>{{ loan.get_status_display }}</td>
+                <td>{% if loan.is_reviewed %}✔{% else %}-{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center text-muted py-3">Берілімдер әлі жоқ. Алдымен CSV жүктеңіз.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "loans/base.html" %}
+
+{% block title %}Жоба туралы · LibTrack{% endblock %}
+
+{% block content %}
+<div class="card p-4 bg-white">
+    <h1 class="mb-3">LibTrack — Кітапхана қорын және оқырмандар берілімін талдау жүйесі</h1>
+    <p>Бұл веб-қосымша кітапханадағы кітап берілімдерін есепке алу, CSV деректерді тазарту, жанрлар мен кешіккен оқырмандар бойынша Pandas талдауын жүргізу және Matplotlib графиктерін салуға арналған.</p>
+    <ul>
+        <li><strong>Негізгі модель:</strong> <code>Loan</code> (book_code, reader_code, genre, status, issued_at, days, fine, is_reviewed)</li>
+        <li><strong>Талдау және визуализация:</strong> Жанр бойынша берілім, кешіккендер тізімі және күн сайынғы берілім динамикасы</li>
+        <li><strong>Әкімшілік басқару:</strong> Django Admin панелі арқылы сүзу, іздеу және жаппай тексеру</li>
+    </ul>
+</div>
+{% endblock %}

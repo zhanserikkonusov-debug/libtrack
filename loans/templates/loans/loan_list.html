@@ -1,0 +1,84 @@
+{% extends "loans/base.html" %}
+
+{% block title %}Берілімдер тізімі · LibTrack{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Кітап берілімдерінің тізімі</h1>
+
+<form method="get" class="card p-3 mb-4 bg-white">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Жанры бойынша</label>
+            <select name="genre" class="form-select">
+                <option value="">Барлық жанрлар</option>
+                <option value="FICTION" {% if selected_genre == "FICTION" %}selected{% endif %}>Көркем әдебиет</option>
+                <option value="SCIENCE" {% if selected_genre == "SCIENCE" %}selected{% endif %}>Ғылыми әдебиет</option>
+                <option value="HISTORY" {% if selected_genre == "HISTORY" %}selected{% endif %}>Тарих</option>
+                <option value="IT" {% if selected_genre == "IT" %}selected{% endif %}>Ақпараттық технологиялар</option>
+                <option value="CHILDREN" {% if selected_genre == "CHILDREN" %}selected{% endif %}>Балалар әдебиеті</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Мәртебесі бойынша</label>
+            <select name="status" class="form-select">
+                <option value="">Барлық мәртебелер</option>
+                <option value="ISSUED" {% if selected_status == "ISSUED" %}selected{% endif %}>Берілді</option>
+                <option value="RETURNED" {% if selected_status == "RETURNED" %}selected{% endif %}>Қайтарылды</option>
+                <option value="OVERDUE" {% if selected_status == "OVERDUE" %}selected{% endif %}>Мерзімі өткен</option>
+                <option value="LOST" {% if selected_status == "LOST" %}selected{% endif %}>Жоғалған</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary me-2">Сүзу</button>
+            <a href="{% url 'loan_list' %}" class="btn btn-outline-secondary">Тазарту</a>
+        </div>
+    </div>
+</form>
+
+<div class="card p-3 bg-white">
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Кітап коды</th>
+                <th>Оқырман</th>
+                <th>Жанры</th>
+                <th>Күн саны</th>
+                <th>Айыппұл (₸)</th>
+                <th>Мәртебесі</th>
+                <th>Берілген уақыты</th>
+                <th>Тексерілді</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in page_obj %}
+            <tr>
+                <td><a href="{% url 'loan_detail' loan.pk %}">{{ loan.book_code }}</a></td>
+                <td>{{ loan.reader_code }}</td>
+                <td>{{ loan.get_genre_display }}</td>
+                <td>{{ loan.days }}</td>
+                <td>{{ loan.fine }}</td>
+                <td>{{ loan.get_status_display }}</td>
+                <td>{{ loan.issued_at|date:"Y-m-d H:i" }}</td>
+                <td>{% if loan.is_reviewed %}✔{% else %}-{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="8" class="text-center text-muted py-3">Жазбалар табылмады.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if page_obj.has_other_pages %}
+    <nav class="mt-3">
+        <ul class="pagination justify-content-center mb-0">
+            {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&genre={{ selected_genre|default:'' }}&status={{ selected_status|default:'' }}">Алдыңғы</a></li>
+            {% endif %}
+            <li class="page-item active"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+            {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&genre={{ selected_genre|default:'' }}&status={{ selected_status|default:'' }}">Келесі</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

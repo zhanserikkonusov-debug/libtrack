@@ -1,0 +1,59 @@
+{% extends "loans/base.html" %}
+
+{% block title %}Pandas Талдау · LibTrack{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Кітапхана деректерін талдау (Pandas)</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card p-3 bg-white text-center">
+            <span class="text-muted">Жалпы берілім</span>
+            <h3 class="fw-bold mb-0">{{ stats.total }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 bg-white text-center">
+            <span class="text-muted">Мерзімі өткендер</span>
+            <h3 class="fw-bold text-danger mb-0">{{ stats.overdue }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 bg-white text-center">
+            <span class="text-muted">Орташа күн саны</span>
+            <h3 class="fw-bold mb-0">{{ stats.avg_days }} күн</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 bg-white text-center">
+            <span class="text-muted">Жалпы айыппұл</span>
+            <h3 class="fw-bold text-warning mb-0">{{ stats.total_fine }} ₸</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card p-3 bg-white h-100">
+            <h4 class="mb-3">Жанр бойынша берілім</h4>
+            {{ genre_table|safe }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 bg-white h-100">
+            <h4 class="mb-3">Мәртебелер бойынша үлес</h4>
+            {{ status_table|safe }}
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mb-4 bg-white">
+    <h4 class="mb-3">ТОП-10 белсенді оқырмандар</h4>
+    {{ readers_table|safe }}
+</div>
+
+<div class="card p-3 bg-white">
+    <h4 class="mb-3">Кешіккен оқырмандар және айыппұлдар</h4>
+    {{ overdue_table|safe }}
+</div>
+{% endblock %}

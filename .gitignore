@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+.idea/
+*.png
+!loans/static/loans/charts/.gitkeep
